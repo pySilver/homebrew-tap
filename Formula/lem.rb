@@ -16,7 +16,7 @@ class Lem < Formula
     ENV["UV_PROJECT_ENVIRONMENT"] = libexec.to_s
     ENV["UV_LINK_MODE"] = "copy"
     system "uv", "sync", "--frozen", "--no-dev", "--no-editable", "--no-cache",
-           "--no-python-downloads", "--python", Formula["python@3.14"].opt_bin/"python3.14"
+           "--no-python-downloads", "--python", formula_opt_bin("python@3.14")/"python3.14"
     bin.install_symlink libexec/"bin/lem"
   end
 
