@@ -18,7 +18,7 @@ class Lem < Formula
   def install
     # The commit this build is of: `lem version` prints it, and the board server tells one
     # build from another by it.
-    (buildpath/"src/lem/build-commit").write("e0e34d41342e82f291596397bfe93895bfe21ccb\n")
+    (buildpath/"src/lem/build-commit").write("c4e29b7ed942dc8ddd23816cbdb87611331acb8f\n")
     ENV["UV_PROJECT_ENVIRONMENT"] = libexec.to_s
     ENV["UV_LINK_MODE"] = "copy"
     resource("uv").stage do
@@ -37,7 +37,7 @@ class Lem < Formula
     ENV["HOME"] = testpath.to_s
     said = JSON.parse(shell_output("#{bin}/lem version"))
     assert_equal version.to_s, said.fetch("version")
-    assert_equal "e0e34d41342e82f291596397bfe93895bfe21ccb", said.fetch("commit")
+    assert_equal "c4e29b7ed942dc8ddd23816cbdb87611331acb8f", said.fetch("commit")
     assert_match "Usage: lem", shell_output("#{bin}/lem help")
     assert_empty shell_output("#{bin}/lem-hook")
   end
