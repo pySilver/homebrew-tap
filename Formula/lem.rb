@@ -1,9 +1,9 @@
 class Lem < Formula
   desc "Coordinate coding agents in a repository"
   homepage "https://github.com/pySilver/lem"
-  url "https://github.com/pySilver/lem/archive/refs/tags/v0.4.5.tar.gz"
-  version "0.4.5"
-  sha256 "273cf709e444ad0d95ba78dd2ef446a33c0aa53a1b8f0aa2402f0bccd533e6ba"
+  url "https://github.com/pySilver/lem/archive/refs/tags/v0.4.6.tar.gz"
+  version "0.4.6"
+  sha256 "1fec4f838445a7312179a0c4fa88cd3d00c186520aef3a63ef014aad2880e43e"
   license "MIT"
 
   depends_on arch: :arm64
