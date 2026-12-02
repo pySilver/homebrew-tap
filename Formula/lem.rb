@@ -1,9 +1,9 @@
 class Lem < Formula
   desc "Coordinate coding agents in a repository"
   homepage "https://github.com/pySilver/lem"
-  url "https://github.com/pySilver/lem/archive/refs/tags/v0.4.12.tar.gz"
-  version "0.4.12"
-  sha256 "7fa73b9085ef77776c8ace9488295d3c03d3e8f38001c664aa9f2b0346833518"
+  url "https://github.com/pySilver/lem/archive/refs/tags/v0.4.13.tar.gz"
+  version "0.4.13"
+  sha256 "0dc7638fae6d41d91fd74995d6de5b44db7397b9a169e5d7bbaa4182eabd739a"
   license "MIT"
 
   depends_on arch: :arm64
@@ -18,7 +18,7 @@ class Lem < Formula
   def install
     # The commit this build is of: `lem version` prints it, and the board server tells one
     # build from another by it.
-    (buildpath/"src/lem/build-commit").write("8b8e97206b9e671d1b77e0fa3c4c2dbe1eeb2750\n")
+    (buildpath/"src/lem/build-commit").write("bf34c5ceab3297104dd0b79a621de1fe118fb07b\n")
     ENV["UV_PROJECT_ENVIRONMENT"] = libexec.to_s
     ENV["UV_LINK_MODE"] = "copy"
     resource("uv").stage do
@@ -37,7 +37,7 @@ class Lem < Formula
     ENV["HOME"] = testpath.to_s
     said = JSON.parse(shell_output("#{bin}/lem version"))
     assert_equal version.to_s, said.fetch("version")
-    assert_equal "8b8e97206b9e671d1b77e0fa3c4c2dbe1eeb2750", said.fetch("commit")
+    assert_equal "bf34c5ceab3297104dd0b79a621de1fe118fb07b", said.fetch("commit")
     assert_match "Usage: lem", shell_output("#{bin}/lem help")
     assert_empty shell_output("#{bin}/lem-hook")
   end
